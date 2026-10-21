@@ -27,3 +27,41 @@
   --radius-lg: 16px;
   --shadow-dialog: 0 24px 64px -16px rgb(10 10 4 / 0.35);
 }
+
+:root,
+[data-theme="light"] {
+  --page: var(--color-neutral-100);
+  --surface: var(--color-neutral-50);
+  --surface-muted: var(--color-neutral-200);
+  --line: var(--color-neutral-300);
+  --line-strong: var(--color-neutral-400);
+  --fg: var(--color-neutral-950);
+  --fg-muted: var(--color-neutral-600);
+  --primary: var(--color-neutral-950);
+  --primary-hover: var(--color-neutral-800);
+  --primary-fg: var(--color-neutral-50);
+  --focus: var(--color-neutral-950);
+  --danger: var(--color-red-700);
+  --danger-soft: var(--color-red-100);
+  --success: var(--color-green-700);
+  --ink-black: var(--color-neutral-950);
+  --ink-white: var(--color-neutral-50);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --page: var(--color-neutral-950);
+  --surface: var(--color-neutral-900);
+  --surface-muted: var(--color-neutral-800);
+  --line: var(--color-neutral-800);
+  --line-strong: var(--color-neutral-700);
+  --fg: var(--color-neutral-50);
+  --fg-muted: var(--color-neutral-500);
+  --primary: var(--color-neutral-50);
+  --primary-hover: var(--color-neutral-200);
+  --primary-fg: var(--color-neutral-950);
+  --focus: var(--color-neutral-50);
+  --danger: var(--color-red-300);
+  --danger-soft: var(--color-red-900);
+  --success: var(--color-green-500);
+  color-scheme: dark;
+}
