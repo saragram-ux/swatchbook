@@ -58,10 +58,33 @@
           </div>
         </div>
       </header>
-      <main class="main-wrapper">
+      <main class="main-wrapper pt-7 pb-16">
         <div class="padding-global">
           <div class="container-large">
             <h1>Färgtokens</h1>
+            <div
+              class="tokens_header mt-8 mb-6 flex items-baseline justify-between"
+            >
+              <h2>Alla tokens</h2>
+              <span class="tokens_count font-mono text-xs text-fg-muted"></span>
+            </div>
+            <table class="tokens_table">
+              <thead>
+                <tr>
+                  <th scope="col">Namn</th>
+                  <th scope="col">Token-nyckel</th>
+                  <th scope="col">Värde</th>
+                </tr>
+              </thead>
+              <tbody class="tokens_list"></tbody>
+            </table>
+            <template id="token-row">
+              <tr class="tokens_item">
+                <td class="tokens_name"></td>
+                <td><code class="tokens_key"></code></td>
+                <td><code class="tokens_value"></code></td>
+              </tr>
+            </template>
           </div>
         </div>
       </main>

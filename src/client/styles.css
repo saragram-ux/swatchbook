@@ -124,4 +124,40 @@
   .navbar_theme-toggle input:focus-visible + label {
     @apply outline-2 outline-offset-1 outline-focus;
   }
+  .tokens_table {
+    @apply w-full;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .tokens_table th {
+    @apply px-4 pb-6 text-left text-xs font-medium text-fg-muted;
+    background: linear-gradient(var(--line), var(--line)) left bottom 16px /
+      100% 1px no-repeat;
+  }
+  .tokens_item {
+    color: var(--ink-black);
+  }
+  .tokens_item[data-ink="white"] {
+    color: var(--ink-white);
+  }
+  .tokens_item td {
+    @apply px-4 py-2.75;
+    background: var(--swatch);
+    box-shadow: 0 var(--radius-md) 0 var(--swatch);
+  }
+  .tokens_item td:first-child {
+    border-top-left-radius: var(--radius-md);
+  }
+  .tokens_item td:last-child {
+    border-top-right-radius: var(--radius-md);
+  }
+  .tokens_item:last-child td {
+    box-shadow: none;
+  }
+  .tokens_key {
+    @apply font-mono text-sm;
+  }
+  .tokens_value {
+    @apply font-mono text-xs uppercase;
+  }
 }
