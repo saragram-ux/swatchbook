@@ -12,4 +12,14 @@ export function initThemeToggle(): void {
   );
 
   if (active) active.checked = true;
+
+  toggle.addEventListener("change", (event) => {
+    const input = event.target as HTMLInputElement;
+    root.dataset.theme = input.value;
+    try {
+      localStorage.setItem("swatchbook-theme", input.value);
+    } catch {
+      // privat läge: temat byts ändå, men sparas inte
+    }
+  });
 }
