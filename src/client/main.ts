@@ -1,5 +1,5 @@
 async function checkHealth() {
-  const response = await fetch("/api/hälsa");
+  const response = await fetch("/api/health");
 
   if (!response.ok) {
     throw new Error(`Servern svarade ${response.status}`);
