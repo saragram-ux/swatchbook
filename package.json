@@ -4,7 +4,8 @@
   "description": "",
   "scripts": {
     "dev": "tsx watch src/server/server.ts",
-    "dev:css": "tailwindcss -i src/client/styles.css -o public/css/styles.css --watch"
+    "dev:css": "tailwindcss -i src/client/styles.css -o public/css/styles.css --watch",
+    "dev:ts": "tsc -p tsconfig.client.json --watch"
   },
   "keywords": [],
   "author": "",
