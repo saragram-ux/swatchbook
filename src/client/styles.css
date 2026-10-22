@@ -116,7 +116,7 @@
     @apply sr-only;
   }
   .navbar_theme-toggle label {
-    @apply cursor-pointer rounded-full px-3 py-1.5 font-mono text-xs font-medium lowercase text-fg-muted;
+    @apply cursor-pointer rounded-full px-2.5 sm:px-3 py-1.5 font-mono text-xs font-medium lowercase text-fg-muted;
   }
   .navbar_theme-toggle input:checked + label {
     @apply bg-surface text-fg shadow-sm;
