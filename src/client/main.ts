@@ -1,3 +1,5 @@
+import { initThemeToggle } from "./theme.js";
+
 async function checkHealth() {
   const response = await fetch("/api/health");
 
@@ -10,3 +12,4 @@ async function checkHealth() {
 }
 
 checkHealth();
+initThemeToggle();

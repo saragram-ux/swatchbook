@@ -101,3 +101,27 @@
     @apply outline-2 outline-offset-2 outline-focus;
   }
 }
+
+@layer components {
+  .padding-global {
+    @apply px-4 md:px-10;
+  }
+  .container-large {
+    @apply mx-auto max-w-[70rem];
+  }
+  .navbar_theme-toggle {
+    @apply inline-flex gap-0.5 rounded-full bg-surface-muted p-[3px];
+  }
+  .navbar_theme-toggle input {
+    @apply sr-only;
+  }
+  .navbar_theme-toggle label {
+    @apply cursor-pointer rounded-full px-3 py-1.5 font-mono text-xs font-medium lowercase text-fg-muted;
+  }
+  .navbar_theme-toggle input:checked + label {
+    @apply bg-surface text-fg shadow-sm;
+  }
+  .navbar_theme-toggle input:focus-visible + label {
+    @apply outline-2 outline-offset-1 outline-focus;
+  }
+}
