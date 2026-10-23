@@ -28,6 +28,11 @@ export async function loadTokens(): Promise<void> {
     row.style.setProperty("--swatch", token.value);
     row.dataset.ink = token.text_color;
 
+    const deleteButton =
+      row.querySelector<HTMLButtonElement>(".tokens_delete")!;
+    deleteButton.dataset.id = String(token.id);
+    deleteButton.setAttribute("aria-label", `Ta bort ${token.name}`);
+
     list.append(row);
   });
 
