@@ -59,6 +59,19 @@ app.post("/api/tokens", (req, res) => {
   }
 });
 
+app.delete("/api/tokens/:id", (req, res) => {
+  const result = db
+    .prepare("DELETE FROM tokens WHERE id = ?")
+    .run(req.params.id);
+
+  if (result.changes === 0) {
+    res.status(404).json({ error: "Token finns inte." });
+    return;
+  }
+
+  res.status(204).end();
+});
+
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
