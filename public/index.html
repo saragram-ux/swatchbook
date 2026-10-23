@@ -63,28 +63,113 @@
           <div class="container-large">
             <h1>Färgtokens</h1>
             <div
-              class="tokens_header mt-8 mb-6 flex items-baseline justify-between"
+              class="layout mt-7 grid items-start gap-6 min-[900px]:grid-cols-[320px_minmax(0,1fr)] min-[900px]:gap-8"
             >
-              <h2>Alla tokens</h2>
-              <span class="tokens_count font-mono text-xs text-fg-muted"></span>
+              <div
+                class="layout_form flex flex-col gap-4 min-[900px]:sticky min-[900px]:top-4"
+              >
+                <form
+                  class="tokens_form flex flex-col gap-4 rounded-lg bg-surface p-6"
+                  novalidate
+                >
+                  <h2 class="text-lg">Ny token</h2>
+
+                  <div class="tokens_field">
+                    <label for="token-name">Namn</label>
+                    <input id="token-name" name="name" type="text" required />
+                  </div>
+
+                  <div class="tokens_field">
+                    <label for="token-value">Värde (hex)</label>
+                    <input
+                      id="token-value"
+                      name="value"
+                      type="text"
+                      required
+                      pattern="#[0-9A-Fa-f]{6}"
+                      placeholder="#B88EFE"
+                      class="font-mono"
+                    />
+                  </div>
+
+                  <div class="tokens_field">
+                    <label for="token-key">Token-nyckel</label>
+                    <input
+                      id="token-key"
+                      name="key"
+                      type="text"
+                      required
+                      placeholder="color.brand.purple"
+                      class="font-mono"
+                    />
+                  </div>
+
+                  <fieldset class="tokens_field tokens_ink">
+                    <legend>Text på färgen</legend>
+                    <div class="flex gap-2">
+                      <label
+                        ><input
+                          type="radio"
+                          name="text_color"
+                          value="black"
+                          checked
+                        />
+                        svart</label
+                      >
+                      <label
+                        ><input type="radio" name="text_color" value="white" />
+                        vit</label
+                      >
+                    </div>
+                  </fieldset>
+
+                  <div class="tokens_field">
+                    <label for="token-description">Beskrivning</label>
+                    <textarea
+                      id="token-description"
+                      name="description"
+                      rows="3"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <button type="submit" class="button-primary">
+                    Lägg till token
+                  </button>
+                </form>
+                <p
+                  class="tokens_error hidden rounded-md bg-danger-soft p-4 text-sm text-danger"
+                  role="alert"
+                ></p>
+              </div>
+              <div class="layout_list min-w-0">
+                <div
+                  class="tokens_header mb-6 flex items-baseline justify-between"
+                >
+                  <h2>Alla tokens</h2>
+                  <span
+                    class="tokens_count font-mono text-xs text-fg-muted"
+                  ></span>
+                </div>
+                <table class="tokens_table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Namn</th>
+                      <th scope="col">Token-nyckel</th>
+                      <th scope="col">Värde</th>
+                    </tr>
+                  </thead>
+                  <tbody class="tokens_list"></tbody>
+                </table>
+                <template id="token-row">
+                  <tr class="tokens_item">
+                    <td class="tokens_name"></td>
+                    <td><code class="tokens_key"></code></td>
+                    <td><code class="tokens_value"></code></td>
+                  </tr>
+                </template>
+              </div>
             </div>
-            <table class="tokens_table">
-              <thead>
-                <tr>
-                  <th scope="col">Namn</th>
-                  <th scope="col">Token-nyckel</th>
-                  <th scope="col">Värde</th>
-                </tr>
-              </thead>
-              <tbody class="tokens_list"></tbody>
-            </table>
-            <template id="token-row">
-              <tr class="tokens_item">
-                <td class="tokens_name"></td>
-                <td><code class="tokens_key"></code></td>
-                <td><code class="tokens_value"></code></td>
-              </tr>
-            </template>
           </div>
         </div>
       </main>
