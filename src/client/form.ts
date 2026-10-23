@@ -1,19 +1,10 @@
 import { loadTokens } from "./tokens.js";
+import { showError, hideError } from "./errors.js";
 
 export function initTokenForm(): void {
   const form = document.querySelector<HTMLFormElement>(".tokens_form");
-  const error = document.querySelector<HTMLParagraphElement>(".tokens_error");
 
-  if (!form || !error) return;
-
-  function showError(message: string): void {
-    error!.textContent = message;
-    error!.classList.remove("hidden");
-  }
-
-  function hideError(): void {
-    error!.classList.add("hidden");
-  }
+  if (!form) return;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
