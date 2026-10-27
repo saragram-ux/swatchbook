@@ -201,6 +201,74 @@
             </div>
           </div>
         </div>
+        <dialog class="dialog edit-dialog" aria-labelledby="edit-title">
+          <form class="edit-dialog_form" novalidate>
+            <h2 id="edit-title">Redigera token</h2>
+
+            <div class="tokens_field">
+              <label for="edit-name">Namn</label>
+              <input id="edit-name" name="name" type="text" required />
+            </div>
+
+            <div class="tokens_field">
+              <label for="edit-value">Värde (hex)</label>
+              <input
+                id="edit-value"
+                name="value"
+                type="text"
+                required
+                pattern="#[0-9A-Fa-f]{6}"
+                placeholder="#B88EFE"
+                class="font-mono"
+              />
+            </div>
+
+            <div class="tokens_field">
+              <label for="edit-key">Token-nyckel</label>
+              <input
+                id="edit-key"
+                name="key"
+                type="text"
+                required
+                placeholder="color.brand.purple"
+                class="font-mono"
+              />
+            </div>
+
+            <fieldset class="tokens_field tokens_ink">
+              <legend>Text på färgen</legend>
+              <div class="flex gap-2">
+                <label
+                  ><input type="radio" name="text_color" value="black" />
+                  svart</label
+                >
+                <label
+                  ><input type="radio" name="text_color" value="white" />
+                  vit</label
+                >
+              </div>
+            </fieldset>
+
+            <div class="tokens_field">
+              <label for="edit-description">Beskrivning</label>
+              <textarea
+                id="edit-description"
+                name="description"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+            <p class="edit-dialog_error hidden" role="alert"></p>
+            <div class="edit-dialog_actions">
+              <button type="button" class="button-secondary edit-dialog_cancel">
+                Avbryt
+              </button>
+              <button type="submit" class="button-primary">
+                Spara ändringar
+              </button>
+            </div>
+          </form>
+        </dialog>
       </main>
     </div>
   </body>
