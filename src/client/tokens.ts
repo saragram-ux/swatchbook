@@ -1,5 +1,7 @@
 import type { Token } from "../shared/types.js";
 
+let loadedTokens: Token[] = [];
+
 export async function loadTokens(): Promise<void> {
   const list = document.querySelector<HTMLTableSectionElement>(".tokens_list");
   const template = document.querySelector<HTMLTemplateElement>("#token-row");
@@ -13,6 +15,8 @@ export async function loadTokens(): Promise<void> {
   }
 
   const tokens: Token[] = await response.json();
+
+  loadedTokens = tokens;
 
   list.replaceChildren();
 
@@ -42,4 +46,8 @@ export async function loadTokens(): Promise<void> {
 
   const count = document.querySelector(".tokens_count");
   if (count) count.textContent = `${tokens.length} tokens`;
+}
+
+export function getToken(id: number): Token | undefined {
+  return loadedTokens.find((token) => token.id === id);
 }
