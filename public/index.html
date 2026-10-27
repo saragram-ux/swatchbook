@@ -157,7 +157,7 @@
                       <th scope="col">Namn</th>
                       <th scope="col">Token-nyckel</th>
                       <th scope="col">Värde</th>
-                      <th scope="col"><span class="sr-only">Ta bort</span></th>
+                      <th scope="col"><span class="sr-only">Åtgärder</span></th>
                     </tr>
                   </thead>
                   <tbody class="tokens_list"></tbody>
@@ -168,6 +168,19 @@
                     <td><code class="tokens_key"></code></td>
                     <td><code class="tokens_value"></code></td>
                     <td class="tokens_actions">
+                      <button type="button" class="tokens_edit">
+                        <svg
+                          class="size-5"
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="currentColor"
+                          viewBox="0 0 256 256"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"
+                          ></path>
+                        </svg>
+                      </button>
                       <button type="button" class="tokens_delete">
                         <svg
                           class="size-5"
@@ -188,6 +201,74 @@
             </div>
           </div>
         </div>
+        <dialog class="dialog edit-dialog" aria-labelledby="edit-title">
+          <form class="edit-dialog_form" novalidate>
+            <h2 id="edit-title">Redigera token</h2>
+
+            <div class="tokens_field">
+              <label for="edit-name">Namn</label>
+              <input id="edit-name" name="name" type="text" required />
+            </div>
+
+            <div class="tokens_field">
+              <label for="edit-value">Värde (hex)</label>
+              <input
+                id="edit-value"
+                name="value"
+                type="text"
+                required
+                pattern="#[0-9A-Fa-f]{6}"
+                placeholder="#B88EFE"
+                class="font-mono"
+              />
+            </div>
+
+            <div class="tokens_field">
+              <label for="edit-key">Token-nyckel</label>
+              <input
+                id="edit-key"
+                name="key"
+                type="text"
+                required
+                placeholder="color.brand.purple"
+                class="font-mono"
+              />
+            </div>
+
+            <fieldset class="tokens_field tokens_ink">
+              <legend>Text på färgen</legend>
+              <div class="flex gap-2">
+                <label
+                  ><input type="radio" name="text_color" value="black" />
+                  svart</label
+                >
+                <label
+                  ><input type="radio" name="text_color" value="white" />
+                  vit</label
+                >
+              </div>
+            </fieldset>
+
+            <div class="tokens_field">
+              <label for="edit-description">Beskrivning</label>
+              <textarea
+                id="edit-description"
+                name="description"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+            <p class="edit-dialog_error hidden" role="alert"></p>
+            <div class="edit-dialog_actions">
+              <button type="button" class="button-secondary edit-dialog_cancel">
+                Avbryt
+              </button>
+              <button type="submit" class="button-primary">
+                Spara ändringar
+              </button>
+            </div>
+          </form>
+        </dialog>
       </main>
     </div>
   </body>

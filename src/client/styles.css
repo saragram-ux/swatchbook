@@ -201,15 +201,39 @@
     @apply bg-primary-hover;
   }
   .tokens_item td.tokens_actions {
-    @apply w-14 py-0 text-right;
+    @apply w-24 py-0 text-right whitespace-nowrap;
+  }
+  .tokens_delete,
+  .tokens_edit {
+    @apply inline-grid size-11 cursor-pointer place-items-center rounded-sm opacity-70;
   }
   .tokens_delete {
-    @apply -mr-2.5 inline-grid size-11 cursor-pointer place-items-center rounded-sm opacity-70;
+    @apply -mr-2.5;
   }
-  .tokens_delete:hover {
+  .tokens_delete:hover,
+  .tokens_edit:hover {
     @apply bg-current/10 opacity-100;
   }
-  .tokens_delete:focus-visible {
+  .tokens_delete:focus-visible,
+  .tokens_edit:focus-visible {
     @apply opacity-100 outline-2 -outline-offset-2 outline-current;
+  }
+  .dialog {
+    @apply m-auto w-full max-w-md rounded-lg bg-surface text-fg p-6 shadow-dialog backdrop:bg-neutral-950/50;
+  }
+  .edit-dialog_form {
+    @apply flex flex-col gap-4;
+  }
+  .edit-dialog_actions {
+    @apply flex justify-end gap-2;
+  }
+  .edit-dialog_error {
+    @apply rounded-md bg-danger-soft p-4 text-sm text-danger;
+  }
+  .button-secondary {
+    @apply inline-flex h-11 items-center justify-center rounded-md px-5 font-mono text-sm font-medium lowercase border border-line-strong text-fg;
+  }
+  .button-secondary:hover {
+    @apply bg-surface-muted;
   }
 }
