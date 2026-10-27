@@ -33,6 +33,10 @@ export async function loadTokens(): Promise<void> {
     deleteButton.dataset.id = String(token.id);
     deleteButton.setAttribute("aria-label", `Ta bort ${token.name}`);
 
+    const editButton = row.querySelector<HTMLButtonElement>(".tokens_edit")!;
+    editButton.dataset.id = String(token.id);
+    editButton.setAttribute("aria-label", `Redigera ${token.name}`);
+
     list.append(row);
   });
 
