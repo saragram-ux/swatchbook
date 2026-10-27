@@ -92,7 +92,7 @@
     @apply font-mono font-medium lowercase text-balance;
   }
   h1 {
-    @apply text-[2.5rem] leading-[1.05] tracking-[-0.05em];
+    @apply text-[2.5rem] leading-[1.05] tracking-tighter;
   }
   h2 {
     @apply text-2xl leading-tight tracking-[-0.03em];
@@ -107,10 +107,10 @@
     @apply px-4 md:px-10;
   }
   .container-large {
-    @apply mx-auto max-w-[70rem];
+    @apply mx-auto max-w-280;
   }
   .navbar_theme-toggle {
-    @apply inline-flex gap-0.5 rounded-full bg-surface-muted p-[3px];
+    @apply inline-flex gap-0.5 rounded-full bg-surface-muted p-0.75;
   }
   .navbar_theme-toggle input {
     @apply sr-only;
