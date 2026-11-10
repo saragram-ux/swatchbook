@@ -1,20 +1,16 @@
-export function initThemeToggle(): void {
-  const toggle = document.querySelector<HTMLFieldSetElement>(
-    ".navbar_theme-toggle",
-  );
+export function initThemeToggle() {
+  const toggle = document.querySelector(".navbar_theme-toggle");
 
   if (!toggle) return;
 
   const root = document.documentElement;
 
-  const active = toggle.querySelector<HTMLInputElement>(
-    `input[value="${root.dataset.theme}"]`,
-  );
+  const active = toggle.querySelector(`input[value="${root.dataset.theme}"]`);
 
   if (active) active.checked = true;
 
   toggle.addEventListener("change", (event) => {
-    const input = event.target as HTMLInputElement;
+    const input = event.target;
     root.dataset.theme = input.value;
     try {
       localStorage.setItem("swatchbook-theme", input.value);
