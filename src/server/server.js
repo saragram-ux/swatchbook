@@ -25,17 +25,32 @@ app.get("/api/tokens", (_req, res) => {
   res.json(tokens);
 });
 
-app.post("/api/tokens", (req, res) => {
-  const { name, key, value, text_color, description } = req.body;
+function validateToken(body) {
+  const { name, key, value, text_color, description } = body;
 
   const isHex = /^#[0-9A-Fa-f]{6}$/.test(value);
   const isInk = text_color === "black" || text_color === "white";
 
   if (!name || !key || !description || !isHex || !isInk) {
-    res.status(400).json({
-      error:
-        "Fyll i alla fält. Värdet måste vara en hex-färg, till exempel #B88EFE.",
-    });
+    return "Fyll i alla fält. Värdet måste vara en hex-färg, till exempel #B88EFE.";
+  }
+  return null;
+}
+
+function sendDbError(res, error, key) {
+  if (String(error).includes("UNIQUE")) {
+    res.status(400).json({ error: `Token-nyckeln ${key} finns redan.` });
+  } else {
+    res.status(500).json({ error: "Något gick fel i databasen." });
+  }
+}
+
+app.post("/api/tokens", (req, res) => {
+  const { name, key, value, text_color, description } = req.body;
+
+  const error = validateToken(req.body);
+  if (error) {
+    res.status(400).json({ error });
     return;
   }
 
@@ -51,27 +66,19 @@ app.post("/api/tokens", (req, res) => {
       .get(result.lastInsertRowid);
     res.status(201).json(token);
   } catch (error) {
-    if (String(error).includes("UNIQUE")) {
-      res.status(400).json({ error: `Token-nyckeln ${key} finns redan.` });
-    } else {
-      res.status(500).json({ error: "Något gick fel i databasen." });
-    }
+    sendDbError(res, error, key);
   }
 });
 
 app.put("/api/tokens/:id", (req, res) => {
   const { name, key, value, text_color, description } = req.body;
 
-  const isHex = /^#[0-9A-Fa-f]{6}$/.test(value);
-  const isInk = text_color === "black" || text_color === "white";
-
-  if (!name || !key || !description || !isHex || !isInk) {
-    res.status(400).json({
-      error:
-        "Fyll i alla fält. Värdet måste vara en hex-färg, till exempel #B88EFE.",
-    });
+  const error = validateToken(req.body);
+  if (error) {
+    res.status(400).json({ error });
     return;
   }
+
   try {
     const result = db
       .prepare(
@@ -88,11 +95,7 @@ app.put("/api/tokens/:id", (req, res) => {
       .get(req.params.id);
     res.status(200).json(token);
   } catch (error) {
-    if (String(error).includes("UNIQUE")) {
-      res.status(400).json({ error: `Token-nyckeln ${key} finns redan.` });
-    } else {
-      res.status(500).json({ error: "Något gick fel i databasen." });
-    }
+    sendDbError(res, error, key);
   }
 });
 
