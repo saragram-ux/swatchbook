@@ -16,11 +16,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "@types/express": "^5.0.6",
-    "@types/node": "^24.19.2",
     "concurrently": "^10.0.6",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tailwindcss": "^4.3.3"
   }
 }
