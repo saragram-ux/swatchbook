@@ -3,10 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "dev": "concurrently -n server,css,ts -c blue,magenta,yellow \"npm:dev:server\" \"npm:dev:css\" \"npm:dev:ts\"",
-    "dev:server": "tsx watch src/server/server.ts",
-    "dev:css": "tailwindcss -i src/client/styles.css -o public/css/styles.css --watch",
-    "dev:ts": "tsc -p tsconfig.client.json --watch"
+    "dev": "concurrently -n server,css -c blue,magenta \"npm:dev:server\" \"npm:dev:css\"",
+    "dev:server": "node --watch src/server/server.js",
+    "dev:css": "tailwindcss -i src/client/styles.css -o public/css/styles.css --watch"
   },
   "keywords": [],
   "author": "",
@@ -17,11 +16,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "@types/express": "^5.0.6",
-    "@types/node": "^24.19.2",
     "concurrently": "^10.0.6",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tailwindcss": "^4.3.3"
   }
 }

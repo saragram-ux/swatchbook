@@ -1,42 +1,38 @@
 import { getToken, loadTokens } from "./tokens.js";
 
-export function initTokenEdit(): void {
-  const list = document.querySelector<HTMLTableSectionElement>(".tokens_list");
-  const dialog = document.querySelector<HTMLDialogElement>(".edit-dialog");
-  const form = document.querySelector<HTMLFormElement>(".edit-dialog_form");
+export function initTokenEdit() {
+  const list = document.querySelector(".tokens_list");
+  const dialog = document.querySelector(".edit-dialog");
+  const form = document.querySelector(".edit-dialog_form");
 
   if (!list || !dialog || !form) return;
 
-  const cancel = dialog.querySelector<HTMLButtonElement>(".edit-dialog_cancel");
-  const error =
-    dialog.querySelector<HTMLParagraphElement>(".edit-dialog_error");
+  const cancel = dialog.querySelector(".edit-dialog_cancel");
+  const error = dialog.querySelector(".edit-dialog_error");
 
   if (!cancel || !error) return;
 
-  const showDialogError = (message: string): void => {
+  const showDialogError = (message) => {
     error.textContent = message;
     error.classList.remove("hidden");
   };
 
   list.addEventListener("click", (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
-      ".tokens_edit",
-    );
+    const button = event.target.closest(".tokens_edit");
     if (!button) return;
 
     const token = getToken(Number(button.dataset.id));
 
     if (!token) return;
 
-    form.querySelector<HTMLInputElement>('[name="name"]')!.value = token.name;
-    form.querySelector<HTMLInputElement>('[name="value"]')!.value = token.value;
-    form.querySelector<HTMLInputElement>('[name="key"]')!.value = token.key;
-    form.querySelector<HTMLTextAreaElement>('[name="description"]')!.value =
-      token.description;
+    form.querySelector('[name="name"]').value = token.name;
+    form.querySelector('[name="value"]').value = token.value;
+    form.querySelector('[name="key"]').value = token.key;
+    form.querySelector('[name="description"]').value = token.description;
 
-    form.querySelector<HTMLInputElement>(
+    form.querySelector(
       `[name="text_color"][value="${token.text_color}"]`,
-    )!.checked = true;
+    ).checked = true;
 
     dialog.dataset.id = String(token.id);
     error.classList.add("hidden");
