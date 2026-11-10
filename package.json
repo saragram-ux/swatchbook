@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "concurrently -n server,css,ts -c blue,magenta,yellow \"npm:dev:server\" \"npm:dev:css\" \"npm:dev:ts\"",
-    "dev:server": "tsx watch src/server/server.ts",
+    "dev:server": "node --watch src/server/server.js",
     "dev:css": "tailwindcss -i src/client/styles.css -o public/css/styles.css --watch",
     "dev:ts": "tsc -p tsconfig.client.json --watch"
   },
