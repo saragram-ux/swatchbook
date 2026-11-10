@@ -109,6 +109,14 @@ app.delete("/api/tokens/:id", (req, res) => {
   res.status(204).end();
 });
 
+app.use((error, req, res, next) => {
+  if (error.type === "entity.parse.failed") {
+    res.status(400).json({ error: "Ogiltig JSON i anropet." });
+    return;
+  }
+  res.status(500).json({ error: "Något gick fel i servern." });
+});
+
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
