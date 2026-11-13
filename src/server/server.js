@@ -1,5 +1,6 @@
 import express from "express";
 import tokenRoutes from "./routes/tokens.js";
+import collectionRoutes from "./routes/collections.js";
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/tokens", tokenRoutes);
+app.use("/api/collections", collectionRoutes);
 
 app.use((error, req, res, next) => {
   if (error.type === "entity.parse.failed") {
