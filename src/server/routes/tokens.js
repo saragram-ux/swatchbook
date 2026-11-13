@@ -17,13 +17,20 @@ router.get("/", (_req, res) => {
 });
 
 function validateToken(body) {
-  const { name, key, value, text_color, description } = body;
+  const { name, key, value, text_color, description, collection_id } = body;
 
   const isHex = /^#[0-9A-Fa-f]{6}$/.test(value);
   const isInk = text_color === "black" || text_color === "white";
 
   if (!name || !key || !description || !isHex || !isInk) {
     return "Fyll i alla fält. Värdet måste vara en hex-färg, till exempel #B88EFE.";
+  }
+  const collection = db
+    .prepare("SELECT id FROM collections WHERE id = ?")
+    .get(Number(collection_id));
+
+  if (!collection) {
+    return "Välj en samling.";
   }
   return null;
 }
@@ -37,7 +44,7 @@ function sendDbError(res, error, key) {
 }
 
 router.post("/", (req, res) => {
-  const { name, key, value, text_color, description } = req.body;
+  const { name, key, value, text_color, description, collection_id } = req.body;
 
   const error = validateToken(req.body);
   if (error) {
@@ -48,9 +55,9 @@ router.post("/", (req, res) => {
   try {
     const result = db
       .prepare(
-        "INSERT INTO tokens (name, key, value, text_color, description) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO tokens (name, key, value, text_color, description, collection_id) VALUES (?, ?, ?, ?, ?, ?)",
       )
-      .run(name, key, value, text_color, description);
+      .run(name, key, value, text_color, description, Number(collection_id));
 
     const token = db
       .prepare("SELECT * FROM tokens WHERE id = ?")
@@ -62,7 +69,7 @@ router.post("/", (req, res) => {
 });
 
 router.put("/:id", (req, res) => {
-  const { name, key, value, text_color, description } = req.body;
+  const { name, key, value, text_color, description, collection_id } = req.body;
 
   const error = validateToken(req.body);
   if (error) {
@@ -73,9 +80,17 @@ router.put("/:id", (req, res) => {
   try {
     const result = db
       .prepare(
-        "UPDATE tokens SET name = ?, key = ?, value = ?, text_color = ?, description = ? WHERE id = ?",
+        "UPDATE tokens SET name = ?, key = ?, value = ?, text_color = ?, description = ?, collection_id = ? WHERE id = ?",
       )
-      .run(name, key, value, text_color, description, req.params.id);
+      .run(
+        name,
+        key,
+        value,
+        text_color,
+        description,
+        Number(collection_id),
+        req.params.id,
+      );
 
     if (result.changes === 0) {
       res.status(404).json({ error: "Token finns inte." });
