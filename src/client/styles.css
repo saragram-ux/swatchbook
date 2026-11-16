@@ -160,6 +160,9 @@
   .tokens_value {
     @apply font-mono text-xs uppercase;
   }
+  .tag {
+    @apply inline-flex w-fit items-center rounded-full bg-page px-2 py-0.5 font-mono text-xs font-medium lowercase text-fg;
+  }
   .tokens_field {
     @apply flex flex-col gap-1.5;
   }

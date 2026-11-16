@@ -24,6 +24,8 @@ export async function loadTokens() {
     row.querySelector(".tokens_name").textContent = token.name;
     row.querySelector(".tokens_key").textContent = token.key;
     row.querySelector(".tokens_value").textContent = token.value;
+    row.querySelector(".tokens_collection").textContent =
+      token.collection ?? "";
 
     row.style.setProperty("--swatch", token.value);
     row.dataset.ink = token.text_color;
