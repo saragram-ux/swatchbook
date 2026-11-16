@@ -29,6 +29,9 @@ export function initTokenEdit() {
     form.querySelector('[name="value"]').value = token.value;
     form.querySelector('[name="key"]').value = token.key;
     form.querySelector('[name="description"]').value = token.description;
+    form.querySelector('[name="collection_id"]').value = String(
+      token.collection_id ?? "",
+    );
 
     form.querySelector(
       `[name="text_color"][value="${token.text_color}"]`,

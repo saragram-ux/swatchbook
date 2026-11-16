@@ -160,6 +160,9 @@
   .tokens_value {
     @apply font-mono text-xs uppercase;
   }
+  .tag {
+    @apply inline-flex w-fit items-center rounded-full bg-page px-2 py-0.5 font-mono text-xs font-medium lowercase text-fg;
+  }
   .tokens_field {
     @apply flex flex-col gap-1.5;
   }
@@ -168,21 +171,25 @@
     @apply text-[13px] font-medium text-fg-muted;
   }
   .tokens_field input[type="text"],
-  .tokens_field textarea {
+  .tokens_field textarea,
+  .tokens_field select {
     @apply w-full rounded-sm border border-line bg-page px-3 text-[15px] text-fg;
   }
-  .tokens_field input[type="text"] {
+  .tokens_field input[type="text"],
+  .tokens_field select {
     @apply h-10.5;
   }
   .tokens_field textarea {
     @apply min-h-18 resize-y py-2;
   }
   .tokens_field input[type="text"]:hover,
-  .tokens_field textarea:hover {
+  .tokens_field textarea:hover,
+  .tokens_field select:hover {
     @apply border-line-strong;
   }
   .tokens_field input:user-invalid,
-  .tokens_field textarea:user-invalid {
+  .tokens_field textarea:user-invalid,
+  .tokens_field select:user-invalid {
     @apply border-danger;
   }
   .tokens_ink label {

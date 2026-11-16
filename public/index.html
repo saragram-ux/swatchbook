@@ -104,6 +104,13 @@
                     />
                   </div>
 
+                  <div class="tokens_field">
+                    <label for="token-collection">Samling</label>
+                    <select id="token-collection" name="collection_id" required>
+                      <option value="">Välj samling</option>
+                    </select>
+                  </div>
+
                   <fieldset class="tokens_field tokens_ink">
                     <legend>Text på färgen</legend>
                     <div class="flex gap-2">
@@ -156,6 +163,7 @@
                     <tr>
                       <th scope="col">Namn</th>
                       <th scope="col">Token-nyckel</th>
+                      <th scope="col">Samling</th>
                       <th scope="col">Värde</th>
                       <th scope="col"><span class="sr-only">Åtgärder</span></th>
                     </tr>
@@ -166,6 +174,7 @@
                   <tr class="tokens_item">
                     <td class="tokens_name"></td>
                     <td><code class="tokens_key"></code></td>
+                    <td><span class="tag tokens_collection"></span></td>
                     <td><code class="tokens_value"></code></td>
                     <td class="tokens_actions">
                       <button type="button" class="tokens_edit">
@@ -233,6 +242,13 @@
                 placeholder="color.brand.purple"
                 class="font-mono"
               />
+            </div>
+
+            <div class="tokens_field">
+              <label for="edit-collection">Samling</label>
+              <select id="edit-collection" name="collection_id" required>
+                <option value="">Välj samling</option>
+              </select>
             </div>
 
             <fieldset class="tokens_field tokens_ink">
