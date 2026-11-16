@@ -1,7 +1,7 @@
 export async function loadCollections() {
-  const select = document.querySelector("#token-collection");
+  const selects = document.querySelectorAll('select[name="collection_id"]');
 
-  if (!select) return;
+  if (selects.length === 0) return;
 
   const response = await fetch("/api/collections");
 
@@ -11,10 +11,12 @@ export async function loadCollections() {
 
   const collections = await response.json();
 
-  collections.forEach((collection) => {
-    const option = document.createElement("option");
-    option.value = String(collection.id);
-    option.textContent = collection.name;
-    select.append(option);
+  selects.forEach((select) => {
+    collections.forEach((collection) => {
+      const option = document.createElement("option");
+      option.value = String(collection.id);
+      option.textContent = collection.name;
+      select.append(option);
+    });
   });
 }
