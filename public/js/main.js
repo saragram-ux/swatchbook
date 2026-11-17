@@ -6,6 +6,7 @@ import { initTokenEdit } from "./edit.js";
 import { showError } from "./errors.js";
 import { loadCollections } from "./collections.js";
 import { initTokenSearch } from "./search.js";
+import { initTokenDetail } from "./detail.js";
 
 initThemeToggle();
 loadTokens().catch(() =>
@@ -20,3 +21,4 @@ initTokenForm();
 initTokenDelete();
 initTokenEdit();
 initTokenSearch();
+initTokenDetail();
