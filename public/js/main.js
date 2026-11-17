@@ -5,6 +5,7 @@ import { initTokenDelete } from "./delete.js";
 import { initTokenEdit } from "./edit.js";
 import { showError } from "./errors.js";
 import { loadCollections } from "./collections.js";
+import { initTokenSearch } from "./search.js";
 
 initThemeToggle();
 loadTokens().catch(() =>
@@ -18,3 +19,4 @@ loadCollections().catch(() =>
 initTokenForm();
 initTokenDelete();
 initTokenEdit();
+initTokenSearch();
