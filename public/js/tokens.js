@@ -1,24 +1,34 @@
 let loadedTokens = [];
 
 export async function loadTokens() {
-  const list = document.querySelector(".tokens_list");
-  const template = document.querySelector("#token-row");
-
-  if (!list || !template) return;
-
   const response = await fetch("/api/tokens");
 
   if (!response.ok) {
     throw new Error(`Kunde inte hämta tokens: ${response.status}`);
   }
 
-  const tokens = await response.json();
+  loadedTokens = await response.json();
+  renderTokens();
+}
 
-  loadedTokens = tokens;
+export function renderTokens() {
+  const list = document.querySelector(".tokens_list");
+  const template = document.querySelector("#token-row");
+
+  if (!list || !template) return;
+
+  const search = document.querySelector("#token-search");
+  const query = search ? search.value.trim().toLowerCase() : "";
+
+  const visible = loadedTokens.filter(
+    (token) =>
+      token.name.toLowerCase().includes(query) ||
+      token.key.toLowerCase().includes(query),
+  );
 
   list.replaceChildren();
 
-  tokens.forEach((token) => {
+  visible.forEach((token) => {
     const row = template.content.firstElementChild.cloneNode(true);
 
     row.querySelector(".tokens_name").textContent = token.name;
@@ -42,7 +52,11 @@ export async function loadTokens() {
   });
 
   const count = document.querySelector(".tokens_count");
-  if (count) count.textContent = `${tokens.length} tokens`;
+  if (count) {
+    count.textContent = query
+      ? `${visible.length} av ${loadedTokens.length} tokens`
+      : `${loadedTokens.length} tokens`;
+  }
 }
 
 export function getToken(id) {
