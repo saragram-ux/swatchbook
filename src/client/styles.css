@@ -163,6 +163,15 @@
   .tag {
     @apply inline-flex w-fit items-center rounded-full bg-page px-2 py-0.5 font-mono text-xs font-medium lowercase text-fg;
   }
+  .tokens_search input {
+    @apply h-10.5 w-full rounded-sm border border-line bg-surface px-3 font-mono text-sm text-fg;
+  }
+  .tokens_search input:hover {
+    @apply border-line-strong;
+  }
+  .tokens_search input::placeholder {
+    @apply text-fg-muted;
+  }
   .tokens_field {
     @apply flex flex-col gap-1.5;
   }
