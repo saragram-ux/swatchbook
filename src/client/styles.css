@@ -246,6 +246,31 @@
   .edit-dialog_error {
     @apply rounded-md bg-danger-soft p-4 text-sm text-danger;
   }
+  .tokens_item {
+    @apply cursor-pointer;
+  }
+  .detail-dialog_swatch {
+    @apply mb-5 h-20 rounded-md border border-line;
+    background: var(--swatch);
+  }
+  .detail-dialog_name {
+    @apply mb-4 text-xl;
+  }
+  .detail-dialog_list {
+    @apply mb-6 flex flex-col gap-3;
+  }
+  .detail-dialog_list dt {
+    @apply text-[13px] font-medium text-fg-muted;
+  }
+  .detail-dialog_list dd {
+    @apply text-[15px];
+  }
+  .detail-dialog_list code {
+    @apply font-mono text-sm;
+  }
+  .detail-dialog_value {
+    @apply uppercase;
+  }
   .button-secondary {
     @apply inline-flex h-11 items-center justify-center rounded-md px-5 font-mono text-sm font-medium lowercase border border-line-strong text-fg;
   }

@@ -39,6 +39,7 @@ export function renderTokens() {
 
     row.style.setProperty("--swatch", token.value);
     row.dataset.ink = token.text_color;
+    row.dataset.id = String(token.id);
 
     const deleteButton = row.querySelector(".tokens_delete");
     deleteButton.dataset.id = String(token.id);
