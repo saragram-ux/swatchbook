@@ -130,9 +130,7 @@
     border-spacing: 0;
   }
   .tokens_table th {
-    @apply px-4 pb-6 text-left text-xs font-medium text-fg-muted;
-    background: linear-gradient(var(--line), var(--line)) left bottom 16px /
-      100% 1px no-repeat;
+    @apply px-4 pb-3 text-left text-xs font-medium text-fg-muted;
   }
   .tokens_item {
     color: var(--ink-black);
@@ -153,6 +151,17 @@
   }
   .tokens_item:last-child td {
     box-shadow: none;
+  }
+  .tokens_item:last-child td:first-child {
+    border-bottom-left-radius: var(--radius-md);
+  }
+  .tokens_item:last-child td:last-child {
+    border-bottom-right-radius: var(--radius-md);
+  }
+  .tokens_table {
+    outline: 1px solid var(--line);
+    outline-offset: 8px;
+    border-radius: var(--radius-md);
   }
   .tokens_key {
     @apply font-mono text-sm;
