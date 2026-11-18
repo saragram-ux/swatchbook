@@ -1,5 +1,5 @@
 import { loadTokens } from "./tokens.js";
-import { showError, hideError } from "./errors.js";
+import { showError, hideError, getInvalidMessage } from "./errors.js";
 
 export function initTokenForm() {
   const form = document.querySelector(".tokens_form");
@@ -11,9 +11,7 @@ export function initTokenForm() {
     hideError();
 
     if (!form.checkValidity()) {
-      showError(
-        "Fyll i alla fält. Värdet måste vara en hex-färg, till exempel #B88EFE.",
-      );
+      showError(getInvalidMessage(form));
       form.querySelector(":invalid")?.focus();
       return;
     }
