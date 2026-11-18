@@ -22,16 +22,18 @@ function validateToken(body) {
   const isHex = /^#[0-9A-Fa-f]{6}$/.test(value);
   const isInk = text_color === "black" || text_color === "white";
 
-  if (!name || !key || !description || !isHex || !isInk) {
-    return "Fyll i alla fält. Värdet måste vara en hex-färg, till exempel #B88EFE.";
-  }
+  if (!name) return "Fyll i namn.";
+  if (!isHex) return "Värdet måste vara en hex-färg, till exempel #B88EFE.";
+  if (!key) return "Fyll i token-nyckel.";
+
   const collection = db
     .prepare("SELECT id FROM collections WHERE id = ?")
     .get(Number(collection_id));
 
-  if (!collection) {
-    return "Välj en samling.";
-  }
+  if (!collection) return "Välj en samling.";
+  if (!isInk) return "Välj svart eller vit text.";
+  if (!description) return "Fyll i beskrivning.";
+
   return null;
 }
 

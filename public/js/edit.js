@@ -1,4 +1,5 @@
 import { getToken, loadTokens } from "./tokens.js";
+import { getInvalidMessage } from "./errors.js";
 
 export function initTokenEdit() {
   const list = document.querySelector(".tokens_list");
@@ -51,9 +52,8 @@ export function initTokenEdit() {
     error.classList.add("hidden");
 
     if (!form.checkValidity()) {
-      showDialogError(
-        "Fyll i alla fält. Värdet måste vara en hex-färg, till exempel #B88EFE.",
-      );
+      showDialogError(getInvalidMessage(form));
+      form.querySelector(":invalid")?.focus();
       return;
     }
 
