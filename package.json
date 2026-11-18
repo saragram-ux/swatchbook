@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "concurrently -n server,css -c blue,magenta \"npm:dev:server\" \"npm:dev:css\"",
     "dev:server": "node --watch src/server/server.js",
-    "dev:css": "tailwindcss -i src/client/styles.css -o public/css/styles.css --watch"
+    "dev:css": "tailwindcss -i src/client/styles.css -o public/css/styles.css --watch",
+    "build": "tailwindcss -i src/client/styles.css -o public/css/styles.css --minify",
+    "start": "npm run build && node src/server/server.js"
   },
   "keywords": [],
   "author": "",
