@@ -3,7 +3,7 @@ INSERT INTO collections (name) VALUES
   ('Neutral');
 
 INSERT INTO tokens (name, key, value, text_color, description, collection_id) VALUES
-  ('Black', 'color.neutral.950', '#0A0A04', 'white', 'Primär text och mörk bakgrund.', 2),
+  ('Ink', 'color.neutral.900', '#1D1D18', 'white', 'Ytor och paneler i mörkt tema.', 2),
   ('Green', 'color.brand.green', '#1BB36A', 'black', 'Bekräftelser och lyckade åtgärder.', 1),
   ('Light Blue', 'color.brand.blue', '#24D1FE', 'black', 'Information och länkar.', 1),
   ('Purple', 'color.brand.purple', '#B88EFE', 'black', 'Accent för markeringar och illustrationer.', 1),
