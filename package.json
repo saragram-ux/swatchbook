@@ -1,7 +1,7 @@
 {
   "name": "swatchbook",
   "version": "1.0.0",
-  "description": "",
+  "description": "Ett verktyg för färgtokens i ett designsystem, byggt med vanilla JavaScript, Express och SQLite.",
   "scripts": {
     "dev": "concurrently -n server,css -c blue,magenta \"npm:dev:server\" \"npm:dev:css\"",
     "dev:server": "node --watch src/server/server.js",
@@ -10,7 +10,7 @@
     "start": "npm run build && node src/server/server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Sara Gramstad",
   "license": "ISC",
   "type": "module",
   "dependencies": {
